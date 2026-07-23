@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The E-Millennial Store</title>
+
+    <!--style-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--fontawesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+</head>
+<body>
+    <main>
+        <section class="intro">
+            <div class="">
+                <div class="nav-bar">
+                    <div class="logo">
+                        <img src="images/EMS.svg" alt="logo">
+                    </div>
+                    <div class="nav">
+                        <a href="#">Intro</a>
+                        <a href="#about">About</a>
+                        <a href="#shop">Shop</a>
+                    </div>
+                    <div class="cart">
+                        <button id="cartBtn">
+                            <i class="fa-solid fa-cart-arrow-down"></i> <span id="cartBadge">0</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-banner">
+                    <div class="hero-name">
+                        <h2>The e-millennial store</h2>
+                    </div>
+                    <div class="hero-img">
+                        <img src="images/heroImage.png" alt="hero-banner">
+                    </div>
+                </div>
+                <div class="shop-now">
+                    <button>Shop Now</button>
+                </div>
+            </div>
+        </section>
+        <section class="cart-item" id="cartModal">
+
+            <div class="cart-content">
+
+                <div class="cart-header">
+                    <h2>Shopping Cart</h2>
+
+                    <button id="closeCart">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- cart summary -->
+                <div class="cart-body" id="cartBodySection">
+
+                    <!-- Items will be added to cart here -->
+                    <div id="cartItems">
+                        <div id="emptyCartMessage">
+                            Your cart is empty
+                        </div>
+                        <table>
+                            <thead class="cartHead">
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Item</th>
+                                    <th>Price</th>
+                                    <th>Quantity</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartBody" class="cartBody">
+                                <!--from javascript-->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="user-details">
+                        <form action="">
+                            <input type="text" id="fullName" placeholder="Full Name">
+                            <input type="email" id="email" placeholder="Email">
+                            <input type="phone" id="phone" placeholder="Phone Number">
+                        </form>
+                    </div>
+
+                    <div class="amount">
+                        <div class="">
+                            <h3>Total Amount to be Paid</h3>
+                        </div>
+                        <div class="totl">
+                            <h2>GHS <span id="totalAmount">0</span></h2>
+                        </div>
+                    </div>
+
+                    <div class="cart-footer">
+
+                        <button type="button" id="continueShopping">
+                            Continue Shopping
+                        </button>
+
+                        <button class="checkout-btn" onclick="checkout()">
+                            Checkout
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!--After payment-->
+                <div class="summary-body" id="summaryBody">
+                    <div class="success-msg">
+                        <p>Thank You, <span id="customerName"></span>, Your order has been received.</p>
+                    </div>
+                    <p class="reference">Reference: <span id="paymentReference"></span></p>
+                    <div class="correct">
+                        <i class="fa-solid fa-circle-check fa-float"></i>
+                    </div>
+                    <div class="summary">
+                        <p>Summary</p>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>S/N</th>
+                                    <th>Item</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody id="summaryItems">
+                                <!--summary items here-->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="cls">
+                        <button class="checkout-btn" id="closeSummary">
+                            Ok
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+            <p>E-MILLENIAL STORE is an hypothetical online store for gadgets we believe every 'Millenial' or 'Gen-Z' should have today. We've got mobile phones, laptops, smartwatches, and other gadgets. Explore all our gadgets and choose the ones that suit you.</p>
+        </section>
+
+        <section class="shop">
+            <div class="name">
+                <h2 id="shop">our gadgets</h2>
+            </div>
+            <div class="" id="gadgets">
+                <!--items from javascript-->
+            </div>
+        </section>
+
+    </main>
+    <section class="footer">
+        <div class="">
+            <div class="logo">
+                <img src="images/EMS.svg" alt="logo">
+            </div>
+            <div class="creator">
+                <p>Designed and Crafted by Watchman Nee</p>
+            </div>
+        </div>
+    </section>
+
+
+    <script src="script.js"></script>
+    <script src="cart.js"></script>
+    <script src="https://js.paystack.co/v1/inline.js"></script>
+</body>
+</html>
