@@ -22,23 +22,23 @@ function addToCart(id) {
     // Update badge
     document.getElementById("cartBadge").textContent = cart.length;
 
-    // Change button
+    // Change button with trash icon
     const button = document.getElementById(`btn-${id}`);
+    const text = button.querySelector(".cart-text");
+    const trash = button.querySelector(".trash-icon");
 
-    button.innerHTML = "<h5>Added to Cart</h5>";
+    text.textContent = "Added to Cart";
+    trash.classList.add("show");
     button.classList.add("added");
 
     console.log(cart);
     displayCart();
-}
+};
 
 
 //displaying added to cart
 const cartBody = document.getElementById("cartBody");
 const emptyCartMessage = document.getElementById("emptyCartMessage");
-
-
-
 
 function displayCart() {
     //empty table first or no cart
@@ -68,26 +68,31 @@ function displayCart() {
         `
     });
     totalAmount.textContent = calculateTotal();
-    resetCheckout();
 };
 
 //remove
-function removeCartItem(id) {
+function removeCartItem(id, event) {
+
+    if (event) {
+        event.stopPropagation();
+    }
+
     cart = cart.filter(item => item.id !== id);
 
-    //update bagde
     document.getElementById("cartBadge").textContent = cart.length;
 
-    // Change button
     const button = document.getElementById(`btn-${id}`);
+    const text = button.querySelector(".cart-text");
+    const trash = button.querySelector(".trash-icon");
 
-    button.innerHTML = "<h5>Add to Cart</h5>";
+    text.textContent = "Add to Cart";
+    trash.classList.remove("show");
     button.classList.remove("added");
 
-    //update cart table
     displayCart();
-};
+}
 
+//increase quantity
 function increaseQuantity(id) {
 
     // Step 1: Find the item
@@ -101,6 +106,7 @@ function increaseQuantity(id) {
 
 };
 
+//decrease quantity
 function decreaseQuantity(id) {
 
     // Find the item
@@ -109,6 +115,9 @@ function decreaseQuantity(id) {
     // decrease if quantity is greater than 1
     if (existingItem.quantity > 1) {
         existingItem.quantity--;
+    }
+    if (existingItem.quantity == 1) {
+        alert("Cannot go below 1, Click remove!");
     }
 
     // Refresh the cart
@@ -200,9 +209,11 @@ function checkout() {
     });
 
     handler.openIframe();
+    displayCart();
 };
 
 const summaryItems = document.getElementById("summaryItems");
+const summaryTotal = document.getElementById("summaryTotal");
 
 function showSummary() {
     summaryItems.innerHTML = "";
@@ -213,12 +224,13 @@ function showSummary() {
                 <td>${index + 1}</td>
                 <td>${item.name}</td>
                 <td>${item.quantity}</td>
+                <td>GHS ${(item.price * item.quantity).toLocaleString()}</td>
             </tr>
         `;
     });
 
-    
-};
+    summaryTotal.textContent = calculateTotal().toLocaleString();
+}
 
 function resetCheckout() {
 
@@ -226,5 +238,25 @@ function resetCheckout() {
     summarySection.style.display = "none";
 
     summaryItems.innerHTML = "";
+    doneOk();
 
+}
+
+const done = document.getElementbyId("done");
+
+function doneOk() {
+    summarySection.style.display = "none";
+
+    // Show cart section again
+    cartSection.style.display = "block";
+    summaryItems.innerHTML = "";
+
+    // Reset customer details
+    document.getElementById("customerName").textContent = "";
+    document.getElementById("paymentReference").textContent = "";
+    summaryTotal.textContent = "0";
+
+    // Close the cart modal
+    cartModal.classList.remove("active");
+    displayCart();
 }

@@ -68,7 +68,10 @@ products.forEach(product => {
                 </div>
 
                 <div class="addtocart" id="btn-${product.id}" onclick="addToCart('${product.id}')">
-                    <h5>Add to Cart</h5>
+                    <span class="cart-text">Add to Cart</span>
+
+                    <i class="fa-solid fa-trash trash-icon"
+                    onclick="removeCartItem('${product.id}', event)"></i>
                 </div>
 
             </div>
@@ -83,6 +86,8 @@ const cartModal = document.getElementById("cartModal");
 const closeCart = document.getElementById("closeCart");
 const closeSummary = document.getElementById("closeSummary");
 const continueShopping = document.getElementById("continueShopping");
+
+
 
 cartBtn.addEventListener("click", () => {
     cartModal.classList.add("active");

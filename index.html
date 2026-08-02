@@ -128,15 +128,19 @@
                                     <th>S/N</th>
                                     <th>Item</th>
                                     <th>Quantity</th>
+                                    <th>Price</th>
                                 </tr>
                             </thead>
                             <tbody id="summaryItems">
                                 <!--summary items here-->
                             </tbody>
                         </table>
+                        <div class="totl">
+                            <h2>GHS <span id="summaryTotal">0</span></h2>
+                        </div>
                     </div>
                     <div class="cls">
-                        <button class="checkout-btn" id="closeSummary">
+                        <button class="checkout-btn" id="done" onclick="doneOk()">
                             Ok
                         </button>
                     </div>
